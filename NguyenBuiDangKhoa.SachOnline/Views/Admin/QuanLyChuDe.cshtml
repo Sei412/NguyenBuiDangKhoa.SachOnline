@@ -1,0 +1,44 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.ChuDe>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">QUẢN LÝ CHỦ ĐỀ</h2>
+
+<div class="row mb-3">
+    <div class="col-md-6 offset-md-3">
+        <form asp-action="ThemChuDe" method="post" class="input-group">
+            <input type="text" name="tenChuDe" class="form-control" placeholder="Tên chủ đề mới" required />
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Thêm
+            </button>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên chủ đề</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaChuDe</td>
+                <td>@item.TenChuDe</td>
+                <td>
+                    <a asp-action="XoaChuDe" asp-route-id="@item.MaChuDe" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa chủ đề này?')">
+                        <i class="bi bi-trash"></i> Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

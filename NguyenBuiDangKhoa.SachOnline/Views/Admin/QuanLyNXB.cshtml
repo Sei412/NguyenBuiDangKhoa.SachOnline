@@ -1,0 +1,58 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.NhaXuatBan>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">QUẢN LÝ NHÀ XUẤT BẢN</h2>
+
+<div class="row mb-3">
+    <div class="col-md-6 offset-md-3">
+        <form asp-action="ThemNXB" method="post" class="card">
+            <div class="card-body">
+                <div class="mb-3">
+                    <input type="text" name="TenNXB" class="form-control" placeholder="Tên NXB" required />
+                </div>
+                <div class="mb-3">
+                    <input type="text" name="DiaChi" class="form-control" placeholder="Địa chỉ" />
+                </div>
+                <div class="mb-3">
+                    <input type="text" name="DienThoai" class="form-control" placeholder="Điện thoại" />
+                </div>
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-plus-circle"></i> Thêm NXB
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Tên NXB</th>
+            <th>Địa chỉ</th>
+            <th>Điện thoại</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaNXB</td>
+                <td>@item.TenNXB</td>
+                <td>@item.DiaChi</td>
+                <td>@item.DienThoai</td>
+                <td>
+                    <a asp-action="XoaNXB" asp-route-id="@item.MaNXB" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa NXB này?')">
+                        <i class="bi bi-trash"></i> Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

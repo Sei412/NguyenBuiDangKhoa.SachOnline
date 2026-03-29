@@ -1,0 +1,57 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.Sach>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">QUẢN LÝ SÁCH</h2>
+
+<p>
+    <a asp-action="ThemSach" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Thêm sách mới
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Về Dashboard
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã</th>
+            <th>Ảnh</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Chủ đề</th>
+            <th>NXB</th>
+            <th>Giá</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaSach</td>
+                <td>
+                    <img src="~/images/@item.AnhBia" style="width:50px; height:70px; object-fit:cover;" />
+                </td>
+                <td>@item.TenSach</td>
+                <td>@item.TacGia</td>
+                <td>@item.MaChuDeNavigation?.TenChuDe</td>
+                <td>@item.MaNXBNavigation?.TenNXB</td>
+                <td>@String.Format("{0:N0}", item.GiaBan) đ</td>
+                <td>
+                    <a asp-action="SuaSach" asp-route-id="@item.MaSach" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Sửa
+                    </a>
+                    <a asp-action="XoaSach" asp-route-id="@item.MaSach" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Bạn có chắc muốn xóa sách này?')">
+                        <i class="bi bi-trash"></i> Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

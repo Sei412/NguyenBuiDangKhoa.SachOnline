@@ -1,0 +1,76 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.Banner>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">
+    <i class="bi bi-images"></i> QUẢN LÝ BANNER
+</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<p>
+    <a asp-action="ThemBanner" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Thêm banner mới
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Về Dashboard
+    </a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>STT</th>
+            <th>Ảnh</th>
+            <th>Tiêu đề</th>
+            <th>Nội dung</th>
+            <th>Link</th>
+            <th>Thứ tự</th>
+            <th>Hiển thị</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Select((value, index) => new { value, index }))
+        {
+            <tr>
+                <td class="text-center">@(item.index + 1)</td>
+                <td class="text-center">
+                    <img src="~/images/@item.value.HinhAnh" style="width:100px; height:60px; object-fit:cover;">
+                </td>
+                <td>@item.value.TieuDe</td>
+                <td>@item.value.NoiDung</td>
+                <td>@item.value.Link</td>
+                <td class="text-center">@item.value.ThuTu</td>
+                <td class="text-center">
+                    @if (item.value.HienThi)
+                    {
+                        <span class="badge bg-success">Hiển thị</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Ẩn</span>
+                    }
+                </td>
+                <td class="text-center">
+                    <a asp-action="SuaBanner" asp-route-id="@item.value.MaBanner" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Sửa
+                    </a>
+                    <a asp-action="XoaBanner" asp-route-id="@item.value.MaBanner" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Xóa banner này?')">
+                        <i class="bi bi-trash"></i> Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,101 @@
+﻿@model NguyenBuiDangKhoa.SachOnline.Models.KhachHang
+
+@{
+    ViewData["Title"] = "Đăng Ký Thành Viên";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style type="text/css">
+    tr {
+        height: 40px;
+    }
+
+    .field-validation-error {
+        color: red;
+    }
+
+    .input-validation-error {
+        border: 1px solid red;
+    }
+</style>
+
+<h2 class="text-center text-primary">ĐĂNG KÝ THÀNH VIÊN</h2>
+
+@if (ViewBag.ThongBao != null)
+{
+    <h4 class="text-danger text-center">@ViewBag.ThongBao</h4>
+}
+
+<div class="row">
+    <div class="col-md-6 col-md-offset-3">
+        <form asp-controller="User" asp-action="DangKy" method="post">
+            <table class="table table-bordered">
+                <tr>
+                    <td>Họ tên:</td>
+                    <td>
+                        <input asp-for="HoTen" class="form-control" />
+                        <span asp-validation-for="HoTen" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Tên đăng nhập:</td>
+                    <td>
+                        <input asp-for="TaiKhoan" class="form-control" />
+                        <span asp-validation-for="TaiKhoan" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Mật khẩu:</td>
+                    <td>
+                        <input asp-for="MatKhau" type="password" class="form-control" />
+                        <span asp-validation-for="MatKhau" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Mật khẩu nhập lại:</td>
+                    <td>
+                        <input name="MatKhauNL" type="password" class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Điện thoại:</td>
+                    <td>
+                        <input asp-for="DienThoai" class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Ngày sinh:</td>
+                    <td>
+                        <input asp-for="NgaySinh" type="date" class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Địa chỉ:</td>
+                    <td>
+                        <input asp-for="DiaChi" class="form-control" />
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <button type="submit" class="btn btn-primary">Đăng ký</button>
+                        <button type="reset" class="btn btn-secondary">Xóa thông tin</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

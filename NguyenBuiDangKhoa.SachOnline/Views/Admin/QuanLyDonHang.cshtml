@@ -1,0 +1,54 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.DonDatHang>
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">QUẢN LÝ ĐƠN HÀNG</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th>Ngày giao</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaDon</td>
+                <td>@item.KhachHang?.HoTen</td>
+                <td>@item.NgayDat.ToString("dd/MM/yyyy")</td>
+                <td>@(item.NgayGiao?.ToString("dd/MM/yyyy") ?? "Chưa có")</td>
+                <td>@String.Format("{0:N0}", item.TongTien) đ</td>
+                <td>
+                    @if (item.TinhTrang == 0)
+                    {
+                        <span class="badge bg-warning">Chưa xử lý</span>
+                    }
+                    else if (item.TinhTrang == 1)
+                    {
+                        <span class="badge bg-info">Đã xử lý</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Đã giao</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="CapNhatTrangThai" asp-route-id="@item.MaDon" asp-route-trangThai="1"
+                       class="btn btn-sm btn-info">Xác nhận</a>
+                    <a asp-action="CapNhatTrangThai" asp-route-id="@item.MaDon" asp-route-trangThai="2"
+                       class="btn btn-sm btn-success">Đã giao</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

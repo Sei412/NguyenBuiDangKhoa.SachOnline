@@ -1,0 +1,113 @@
+﻿@model NguyenBuiDangKhoa.SachOnline.Models.Sach
+
+@{
+    ViewData["Title"] = "Sửa sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">SỬA SÁCH</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <form asp-action="SuaSach" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="MaSach" />
+
+            <div class="mb-3">
+                <label asp-for="TenSach" class="form-label">Tên sách</label>
+                <input asp-for="TenSach" class="form-control" required />
+                <span asp-validation-for="TenSach" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TacGia" class="form-label">Tác giả</label>
+                <input asp-for="TacGia" class="form-control" />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="MaChuDe" class="form-label">Chủ đề</label>
+                        <select asp-for="MaChuDe" class="form-control" asp-items="@(new SelectList(ViewBag.ChuDe, "MaChuDe", "TenChuDe"))">
+                            <option value="">-- Chọn chủ đề --</option>
+                        </select>
+                        <span asp-validation-for="MaChuDe" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="MaNXB" class="form-label">Nhà xuất bản</label>
+                        <select asp-for="MaNXB" class="form-control" asp-items="@(new SelectList(ViewBag.NXB, "MaNXB", "TenNXB"))">
+                            <option value="">-- Chọn NXB --</option>
+                        </select>
+                        <span asp-validation-for="MaNXB" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="GiaBan" class="form-label">Giá bán</label>
+                        <input asp-for="GiaBan" class="form-control" type="number" min="1000" required />
+                        <span asp-validation-for="GiaBan" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="SoLuongBan" class="form-label">Số lượng đã bán</label>
+                        <input asp-for="SoLuongBan" class="form-control" type="number" min="0" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MoTa" class="form-label">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Ảnh hiện tại</label>
+                        <div>
+                            <img src="~/images/@Model.AnhBia" style="width:150px; height:200px; object-fit:cover;" class="border rounded"
+                                 onerror="this.src='/images/default.jpg'" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Chọn ảnh mới (nếu muốn thay)</label>
+                        <input type="file" name="AnhBiaFile" class="form-control" accept="image/*" />
+                        <small class="text-muted">Để trống nếu giữ ảnh cũ</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Lưu thay đổi
+                </button>
+                <a asp-action="QuanLySach" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

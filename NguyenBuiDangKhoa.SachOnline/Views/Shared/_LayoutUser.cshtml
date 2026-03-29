@@ -1,0 +1,679 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SachOnline</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <!-- CSS tùy chỉnh -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Lightbox CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+
+    <style>
+        .imgbook {
+            transition: all 0.5s ease-in-out;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+            .imgbook:hover {
+                transform: scale(0.95);
+                cursor: pointer;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+        .imgsachbannhieu {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .sidebar {
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            min-height: calc(100vh - 56px);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .main-content {
+            padding: 20px;
+        }
+
+        .footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            margin-top: 50px;
+        }
+
+        .list-group-item:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Badge cho giỏ hàng */
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: -10px;
+            font-size: 0.7rem;
+        }
+
+        /* Dropdown menu */
+        .dropdown-menu {
+            min-width: 200px;
+        }
+
+        /* Carousel styling */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            transition: transform 1.5s ease-in-out;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            bottom: 30%;
+        }
+
+            .carousel-caption h1 {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            }
+
+            .carousel-caption p {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+                text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        /* Hiệu ứng fade cho carousel */
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            transition-duration: .6s;
+            transition-property: opacity;
+        }
+
+            .carousel-fade .carousel-item.active,
+            .carousel-fade .carousel-item-next.carousel-item-start,
+            .carousel-fade .carousel-item-prev.carousel-item-end {
+                opacity: 1;
+            }
+
+                .carousel-fade .carousel-item-next,
+                .carousel-fade .carousel-item-prev,
+                .carousel-fade .carousel-item.active.carousel-item-start,
+                .carousel-fade .carousel-item.active.carousel-item-end {
+                    opacity: 0;
+                }
+
+                .carousel-fade .carousel-item-next,
+                .carousel-fade .carousel-item-prev,
+                .carousel-fade .carousel-item.active,
+                .carousel-fade .carousel-item.active.carousel-item-start,
+                .carousel-fade .carousel-item.active.carousel-item-end {
+                    transition: opacity 0.6s ease-in-out;
+                }
+        /* Category Menu Bar */
+        .category-menu {
+            background: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+            .category-menu .nav {
+                align-items: center;
+            }
+
+            .category-menu .nav-link {
+                color: #2c3e50;
+                font-weight: 500;
+                padding: 12px 18px;
+                font-size: 14px;
+                transition: all 0.2s;
+            }
+
+                .category-menu .nav-link:hover {
+                    color: #e31837;
+                    background: #f8f9fa;
+                }
+
+                .category-menu .nav-link i {
+                    margin-right: 6px;
+                    font-size: 16px;
+                }
+
+        /* Mega Menu */
+        .mega-dropdown {
+            position: static;
+        }
+
+        .mega-menu {
+            width: 100%;
+            left: 0;
+            right: 0;
+            padding: 25px 0;
+            margin-top: 0;
+            border: none;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            background: white;
+            border-top: 2px solid #e31837;
+        }
+
+        .mega-menu-category {
+            margin-bottom: 20px;
+        }
+
+            .mega-menu-category h5 {
+                font-size: 15px;
+                font-weight: 700;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
+                border-bottom: 2px solid #e31837;
+                display: inline-block;
+            }
+
+                .mega-menu-category h5 a {
+                    color: #2c3e50;
+                    text-decoration: none;
+                }
+
+                    .mega-menu-category h5 a:hover {
+                        color: #e31837;
+                    }
+
+            .mega-menu-category ul li {
+                margin-bottom: 8px;
+            }
+
+                .mega-menu-category ul li a {
+                    color: #5a6e7e;
+                    text-decoration: none;
+                    font-size: 13px;
+                    transition: all 0.2s;
+                    display: inline-block;
+                }
+
+                    .mega-menu-category ul li a:hover {
+                        color: #e31837;
+                        transform: translateX(3px);
+                    }
+
+        /* Responsive */
+        @@media (max-width: 992px) {
+            .category-menu .nav-link {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .mega-menu {
+                position: absolute;
+                width: 100vw;
+                left: -15px;
+            }
+        }
+
+        .thumbnail {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .caption {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .caption p:last-child {
+        margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hiển thị thông báo nếu có -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="container mt-2">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill"></i> @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="container mt-2">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        </div>
+    }
+    <!-- Navbar chính -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="SachOnline" asp-action="Index">
+                <i class="bi bi-book me-2"></i>SachOnline
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Menu chính bên trái -->
+                <ul class="navbar-nav me-auto">
+                    <!-- DANH MỤC SẢN PHẨM - Mega Menu -->
+                    <li class="nav-item dropdown mega-dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="megaDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-list"></i> Danh mục sản phẩm
+                        </a>
+                        <div class="dropdown-menu mega-menu" aria-labelledby="megaDropdown">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Cột 1: Công nghệ thông tin -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="1">💻 CÔNG NGHỆ THÔNG TIN</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Lập trình C#</a></li>
+                                                <li><a href="#">ASP.NET Core</a></li>
+                                                <li><a href="#">SQL Server</a></li>
+                                                <li><a href="#">Python</a></li>
+                                                <li><a href="#">JavaScript</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 2: Ngoại ngữ -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="2">🌍 NGOẠI NGỮ</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Tiếng Anh</a></li>
+                                                <li><a href="#">Tiếng Nhật</a></li>
+                                                <li><a href="#">Tiếng Hàn</a></li>
+                                                <li><a href="#">Tiếng Trung</a></li>
+                                                <li><a href="#">Tiếng Pháp</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 3: Kinh tế -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="3">📈 KINH TẾ</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Kinh doanh</a></li>
+                                                <li><a href="#">Marketing</a></li>
+                                                <li><a href="#">Quản trị</a></li>
+                                                <li><a href="#">Đầu tư</a></li>
+                                                <li><a href="#">Tài chính</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 4: Luật -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="4">⚖️ LUẬT</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Luật Dân sự</a></li>
+                                                <li><a href="#">Luật Hình sự</a></li>
+                                                <li><a href="#">Luật Kinh doanh</a></li>
+                                                <li><a href="#">Luật Hành chính</a></li>
+                                                <li><a href="#">Luật Lao động</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <!-- Cột 5: Y học -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="5">🏥 Y HỌC</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Y học cơ sở</a></li>
+                                                <li><a href="#">Dược lý</a></li>
+                                                <li><a href="#">Điều dưỡng</a></li>
+                                                <li><a href="#">Sức khỏe</a></li>
+                                                <li><a href="#">Dinh dưỡng</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 6: Giáo trình -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="6">📚 GIÁO TRÌNH</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Đại học</a></li>
+                                                <li><a href="#">Cao đẳng</a></li>
+                                                <li><a href="#">THPT</a></li>
+                                                <li><a href="#">THCS</a></li>
+                                                <li><a href="#">Tiểu học</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 7: Sách mới -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a href="#">🆕 SÁCH MỚI</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Sách mới trong tháng</a></li>
+                                                <li><a href="#">Sách sắp phát hành</a></li>
+                                                <li><a href="#">Best seller mới</a></li>
+                                                <li><a href="#">Tác giả mới</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Cột 8: Sách bán chạy -->
+                                    <div class="col-md-3">
+                                        <div class="mega-menu-category">
+                                            <h5><a asp-controller="SachOnline" asp-action="SachBanChay">🔥 SÁCH BÁN CHẠY</a></h5>
+                                            <ul class="list-unstyled">
+                                                <li><a href="#">Top 10 tháng này</a></li>
+                                                <li><a href="#">Top 10 năm</a></li>
+                                                <li><a href="#">Sách được yêu thích</a></li>
+                                                <li><a href="#">Đánh giá cao</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="SachOnline" asp-action="Index">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Sách mới</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="SachOnline" asp-action="SachBanChay">Sách bán chạy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Khuyến mãi</a></li>
+                </ul>
+
+                <!-- Menu phải: Tìm kiếm + Giỏ hàng + Tài khoản -->
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="SachOnline" asp-action="TimKiemNangCao">
+                            <i class="bi bi-search"></i> Tìm kiếm
+                        </a>
+                    </li>
+                    <!-- GIỎ HÀNG PARTIAL -->
+                    @await Html.PartialAsync("~/Views/GioHang/GioHangPartial.cshtml")
+
+                    @if (Context.Session.GetString("TaiKhoan") != null)
+                    {
+                        var phanQuyen = Context.Session.GetInt32("PhanQuyen") ?? 0;
+
+                        @if (phanQuyen == 1)
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-shield-lock"></i> Admin
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="QuanLySach">Quản lý sách</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="QuanLyChuDe">Quản lý chủ đề</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="QuanLyNXB">Quản lý NXB</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="QuanLyDonHang">Quản lý đơn hàng</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="ThongKeDoanhThu">Thống kê doanh thu</a></li>
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> @Context.Session.GetString("TaiKhoan")
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="ThongTinCaNhan"><i class="bi bi-person"></i> Thông tin cá nhân</a></li>
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="LichSuMuaHang"><i class="bi bi-clock-history"></i> Lịch sử mua hàng</a></li>
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="DoiMatKhau"><i class="bi bi-key"></i> Đổi mật khẩu</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="User" asp-action="DangXuat"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="DangNhap"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="User" asp-action="DangKy"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== BANNER CAROUSEL ========== -->
+    <div id="bannerCarousel" class="carousel slide carousel-fade mb-4" data-bs-ride="carousel">
+        <!-- Chỉ báo vị trí (các chấm tròn) -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <!-- Nội dung các slide -->
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <img src="~/images/banner1.jpg" class="d-block w-100" alt="Banner 1" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1 class="display-4 fw-bold">SachOnline</h1>
+                    <p class="lead">Nhà sách trực tuyến hàng đầu Việt Nam</p>
+                    <a href="#sach-moi" class="btn btn-primary btn-lg mt-2">Khám phá ngay</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <img src="~/images/banner2.jpg" class="d-block w-100" alt="Banner 2" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1 class="display-4 fw-bold">Sách mới về</h1>
+                    <p class="lead">Cập nhật những đầu sách mới nhất</p>
+                    <a href="#sach-moi" class="btn btn-primary btn-lg mt-2">Xem ngay</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <img src="~/images/banner3.jpg" class="d-block w-100" alt="Banner 3" style="height: 450px; object-fit: cover;">
+                <div class="carousel-caption d-none d-md-block">
+                    <h1 class="display-4 fw-bold">Giảm giá 50%</h1>
+                    <p class="lead">Chương trình khuyến mãi đặc biệt</p>
+                    <a href="#sach-moi" class="btn btn-primary btn-lg mt-2">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút điều hướng trái/phải -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Nội dung chính với Sidebar -->
+    <div class="container-fluid">
+        <!-- ... phần còn lại giữ nguyên ... -->
+    </div>
+
+    <!-- Nội dung chính với Sidebar -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar trái (25%) -->
+            <div class="col-lg-3 col-md-4 col-sm-12 p-0">
+                <div class="sidebar p-3">
+                    <!-- DANH MỤC CHỦ ĐỀ -->
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="bi bi-bookmarks me-2"></i>DANH MỤC CHỦ ĐỀ</h5>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="1"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-laptop me-2"></i>Công nghệ thông tin
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="2"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-translate me-2"></i>Ngoại ngữ
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="3"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-calculator me-2"></i>Kinh tế
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="4"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-balance me-2"></i>Luật
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="5"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-heart-pulse me-2"></i>Y học
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoChuDe" asp-route-id="6"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-mortarboard me-2"></i>Giáo trình
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- DANH MỤC NHÀ XUẤT BẢN -->
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-building me-2"></i>NHÀ XUẤT BẢN</h5>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a asp-controller="SachOnline" asp-action="SachTheoNXB" asp-route-id="1"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-building"></i> NXB Giáo dục
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoNXB" asp-route-id="2"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-building"></i> NXB Khoa học Kỹ thuật
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoNXB" asp-route-id="3"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-building"></i> NXB Trẻ
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoNXB" asp-route-id="4"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-building"></i> NXB Thống kê
+                            </a>
+                            <a asp-controller="SachOnline" asp-action="SachTheoNXB" asp-route-id="5"
+                               class="list-group-item list-group-item-action">
+                                <i class="bi bi-building"></i> NXB Thanh niên
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nội dung chính bên phải (75%) -->
+            <div class="col-lg-9 col-md-8 col-sm-12">
+                <main class="main-content">
+                    @RenderBody()
+                </main>
+
+                <!-- Section Sách bán nhiều (nếu có) -->
+                @if (IsSectionDefined("SachBanNhieu"))
+                {
+                    <div class="mt-5">
+                        @RenderSection("SachBanNhieu", required: false)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-shop me-2"></i>SachOnline</h5>
+                    <p class="text-muted">Nhà sách trực tuyến hàng đầu Việt Nam</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liên hệ</h5>
+                    <p class="text-muted">
+                        <i class="bi bi-geo-alt me-2"></i>123 Đường ABC, Quận XYZ<br>
+                        <i class="bi bi-phone me-2"></i>(0123) 456 789<br>
+                        <i class="bi bi-envelope me-2"></i>info@sachonline.com
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Theo dõi</h5>
+                    <a href="#" class="text-decoration-none me-3">
+                        <i class="bi bi-facebook fs-5"></i>
+                    </a>
+                    <a href="#" class="text-decoration-none me-3">
+                        <i class="bi bi-youtube fs-5"></i>
+                    </a>
+                    <a href="#" class="text-decoration-none">
+                        <i class="bi bi-twitter fs-5"></i>
+                    </a>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center text-muted mb-0">
+                &copy; @DateTime.Now.Year - NguyenBuiDangKhoa.SachOnline
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lightbox JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script>
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': 'Ảnh %1 / %2'
+        });
+    </script>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function() {
+            // Hover effect cho mega menu
+            $('.mega-dropdown').hover(
+                function() {
+                    $(this).find('.dropdown-menu').stop(true, true).delay(50).fadeIn(200);
+                },
+                function() {
+                    $(this).find('.dropdown-menu').stop(true, true).delay(50).fadeOut(150);
+                }
+            );
+        });
+    </script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

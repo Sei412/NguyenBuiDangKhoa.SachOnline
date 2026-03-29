@@ -1,0 +1,69 @@
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model IPagedList<NguyenBuiDangKhoa.SachOnline.Models.Sach>
+
+@{
+    ViewData["Title"] = "Trang chủ - SachOnline";
+}
+
+<h2 class="text-center text-primary mb-4">SÁCH MỚI</h2>
+<hr class="mb-5">
+
+<div class="row text-center">
+    @foreach (var sach in Model)
+    {
+        <div class="col-sm-4 col-md-4 col-lg-4 col-xs-6 mb-4">
+            <!-- Giữ nguyên code hiển thị sách của bạn -->
+            <div class="thumbnail shadow-sm p-3 rounded border h-100">
+                <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach">
+                    <img src="~/images/@sach.AnhBia" alt="@sach.TenSach"
+                         class="img-responsive img-rounded imgbook mb-3"
+                         style="width:100%; height:250px; object-fit:cover;">
+                </a>
+                <div class="caption">
+                    <h4 class="text-success">
+                        <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach"
+                           class="text-decoration-none text-success">
+                            @sach.TenSach
+                        </a>
+                    </h4>
+                    <p class="text-muted">
+                        @(sach.MoTa?.Length > 100 ? sach.MoTa.Substring(0, 100) + "..." : sach.MoTa)
+                    </p>
+                    <p class="text-danger fw-bold">@String.Format("{0:N0}", sach.GiaBan) VNĐ</p>
+                    <p>
+                        <a href="@Url.Action("ThemGioHang", "GioHang", new { ms = sach.MaSach, url = Context.Request.Path })"
+                           class="btn btn-warning btn-sm">
+                            <i class="bi bi-cart-plus"></i> Thêm vào giỏ
+                        </a>
+                        <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach"
+                           class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-info-circle"></i> Chi tiết
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Phân trang -->
+<div class="text-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+    new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        UlElementClasses = new[] { "pagination justify-content-center" },
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        LinkToPreviousPageFormat = "«",
+        LinkToNextPageFormat = "»",
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
+
+<!-- Section cho Sách bán nhiều -->
+@section SachBanNhieu {
+    @await Html.PartialAsync("_SachBanChayPartial")
+}

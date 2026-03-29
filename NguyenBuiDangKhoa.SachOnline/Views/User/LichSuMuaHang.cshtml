@@ -1,0 +1,82 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.DonDatHang>
+
+@{
+    ViewData["Title"] = "Lịch sử mua hàng";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">
+    <i class="bi bi-clock-history"></i> LỊCH SỬ MUA HÀNG
+</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i> Bạn chưa có đơn hàng nào.
+        <a asp-controller="SachOnline" asp-action="Index" class="alert-link">Mua sắm ngay</a>
+    </div>
+}
+else
+{
+    foreach (var don in Model)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Mã đơn: #@don.MaDon</strong>
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Ngày đặt:</strong> @don.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                    <div class="col-md-4 text-end">
+                        @if (don.TinhTrang == 0)
+                        {
+                            <span class="badge bg-warning">Chờ xử lý</span>
+                        }
+                        else if (don.TinhTrang == 1)
+                        {
+                            <span class="badge bg-info">Đã xác nhận</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Đã giao</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                    </thead>
+                    <tbody>
+                        @foreach (var ct in don.ChiTietDonHangs)
+                        {
+                            <tr>
+                                <td>@ct.Sach.TenSach</td>
+                                <td>@ct.SoLuong</td>
+                                <td>@String.Format("{0:N0}", ct.DonGia) đ</td>
+                                <td>@String.Format("{0:N0}", ct.SoLuong * ct.DonGia) đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td colspan="3" class="text-end">Tổng cộng:</td>
+                            <td class="text-danger">@String.Format("{0:N0}", don.TongTien) đ</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                @if (don.NgayGiao.HasValue)
+                {
+                    <p class="text-muted mt-2"><i class="bi bi-truck"></i> Ngày giao dự kiến: @don.NgayGiao?.ToString("dd/MM/yyyy")</p>
+                }
+            </div>
+        </div>
+    }
+}

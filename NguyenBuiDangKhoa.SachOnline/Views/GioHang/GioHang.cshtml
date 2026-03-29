@@ -1,0 +1,91 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.GioHang>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2 class="text-center text-primary mb-4">GIỎ HÀNG CỦA BẠN</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr class="bg-primary text-white">
+                <th>Ảnh</th>
+                <th>Tên sách</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="~/images/@item.AnhBia" style="width:80px; height:120px; object-fit:cover;" />
+                    </td>
+                    <td class="align-middle">@item.TenSach</td>
+                    <td class="align-middle">@String.Format("{0:N0}", item.DonGia) VNĐ</td>
+                    <td class="align-middle">
+                        <form asp-action="CapNhatGioHang" method="post" class="form-inline">
+                            <input type="hidden" name="maSach" value="@item.MaSach" />
+                            <input type="number" name="soLuong" value="@item.SoLuong" min="1"
+                                   class="form-control" style="width:80px;" />
+                            <button type="submit" class="btn btn-sm btn-primary ml-2">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </button>
+                        </form>
+                    </td>
+                    <td class="align-middle text-danger fw-bold">@String.Format("{0:N0}", item.ThanhTien) VNĐ</td>
+                    <td class="align-middle">
+                        <a asp-action="XoaSPKhoiGioHang" asp-route-maSach="@item.MaSach"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Xóa sản phẩm này?')">
+                            <i class="bi bi-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold">
+                <td colspan="4" class="text-end">Tổng cộng:</td>
+                <td class="text-danger">@String.Format("{0:N0}", ViewBag.TongTien) VNĐ</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="6" class="text-center">
+                    <a asp-action="XoaGioHang" class="btn btn-danger"
+                       onclick="return confirm('Xóa toàn bộ giỏ hàng?')">
+                        <i class="bi bi-cart-x"></i> Xóa giỏ hàng
+                    </a>
+                    <a asp-controller="SachOnline" asp-action="Index" class="btn btn-primary">
+                        <i class="bi bi-cart-plus"></i> Mua thêm
+                    </a>
+                    <a asp-action="DatHang" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Đặt hàng
+                    </a>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        <h4><i class="bi bi-cart-x"></i> Giỏ hàng trống!</h4>
+        <a asp-controller="SachOnline" asp-action="Index" class="btn btn-primary mt-3">
+            Tiếp tục mua sắm
+        </a>
+    </div>
+}

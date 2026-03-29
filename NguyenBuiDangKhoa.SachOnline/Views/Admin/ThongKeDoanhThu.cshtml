@@ -1,0 +1,146 @@
+﻿@{
+    ViewData["Title"] = "Thống kê doanh thu";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var doanhThuThang = ViewBag.DoanhThuThang as List<dynamic>;
+}
+
+<h2 class="text-center text-primary mb-4">
+    <i class="bi bi-graph-up"></i> THỐNG KÊ DOANH THU
+</h2>
+
+<!-- Card tổng quan -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Tổng doanh thu</h5>
+                <p class="card-text display-6">@String.Format("{0:N0}", ViewBag.TongDoanhThu) đ</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Tổng đơn hàng</h5>
+                <p class="card-text display-6">@ViewBag.TongDonHang</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Sách đã bán</h5>
+                <p class="card-text display-6">@ViewBag.TongSachDaBan</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Khách hàng</h5>
+                <p class="card-text display-6">@ViewBag.TongKhachHang</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Biểu đồ doanh thu -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-month"></i> DOANH THU THEO THÁNG</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="doanhThuChart" style="height: 400px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top sách bán chạy -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-trophy"></i> TOP 5 SÁCH BÁN CHẠY</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên sách</th>
+                            <th>Số lượng</th>
+                            <th>Doanh thu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.TopSachBanChay != null && ViewBag.TopSachBanChay.Count > 0)
+                        {
+                            int stt = 1;
+                            foreach (var item in ViewBag.TopSachBanChay)
+                            {
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@item.TenSach</td>
+                                    <td>@item.SoLuong</td>
+                                    <td>@String.Format("{0:N0}", item.DoanhThu) đ</td>
+                                </tr>
+                                stt++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">Chưa có dữ liệu</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Biểu đồ doanh thu theo tháng
+    const ctx = document.getElementById('doanhThuChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [@Html.Raw(string.Join(",", doanhThuThang.Select(d => $"'{d.Thang}'")))],
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: [@string.Join(",", doanhThuThang.Select(d => d.DoanhThu))],
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString('vi-VN') + ' đ';
+                        }
+                    }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.raw.toLocaleString('vi-VN') + ' VNĐ';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>

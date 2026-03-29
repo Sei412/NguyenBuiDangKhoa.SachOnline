@@ -1,0 +1,29 @@
+﻿@model IEnumerable<NguyenBuiDangKhoa.SachOnline.Models.Sach>
+
+@{
+    ViewData["Title"] = "Sách bán chạy";
+}
+
+<h2 class="text-center text-primary mb-4">📚 SÁCH BÁN CHẠY</h2>
+
+<div class="row">
+    @foreach (var sach in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach">
+                    <img src="~/images/@sach.AnhBia" class="card-img-top" style="height:200px; object-fit:cover;">
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach">
+                            @sach.TenSach
+                        </a>
+                    </h5>
+                    <p class="text-danger fw-bold">@String.Format("{0:N0}", sach.GiaBan) VNĐ</p>
+                    <p><span class="badge bg-warning">Đã bán: @sach.SoLuongBan cuốn</span></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,16 @@
+﻿@{
+    var tongSoLuong = ViewBag.TongSoLuong ?? 0;
+}
+
+<li class="nav-item">
+    <a class="nav-link position-relative" asp-controller="GioHang" asp-action="GioHang">
+        <i class="bi bi-cart3"></i> Giỏ hàng
+        @if (tongSoLuong > 0)
+        {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                @tongSoLuong
+                <span class="visually-hidden">sản phẩm trong giỏ</span>
+            </span>
+        }
+    </a>
+</li>

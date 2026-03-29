@@ -1,0 +1,97 @@
+﻿@model NguyenBuiDangKhoa.SachOnline.Models.SearchViewModel
+
+@{
+    ViewData["Title"] = "Tìm kiếm nâng cao";
+}
+
+<h2 class="text-center text-primary mb-4">
+    <i class="bi bi-search"></i> TÌM KIẾM NÂNG CAO
+</h2>
+
+<!-- Form tìm kiếm -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-funnel"></i> Bộ lọc tìm kiếm</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="TimKiemNangCao" method="get">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Từ khóa</label>
+                    <input type="text" name="tuKhoa" class="form-control"
+                           value="@Model.TuKhoa" placeholder="Tên sách, tác giả..." />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Chủ đề</label>
+                    <select name="maChuDe" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var cd in Model.DanhSachChuDe)
+                        {
+                            <option value="@cd.MaChuDe" selected="@(Model.MaChuDe == cd.MaChuDe)">
+                                @cd.TenChuDe
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Nhà xuất bản</label>
+                    <select name="maNXB" class="form-control">
+                        <option value="">-- Tất cả --</option>
+                        @foreach (var nxb in Model.DanhSachNXB)
+                        {
+                            <option value="@nxb.MaNXB" selected="@(Model.MaNXB == nxb.MaNXB)">
+                                @nxb.TenNXB
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Giá từ</label>
+                    <input type="number" name="giaMin" class="form-control"
+                           value="@Model.GiaMin" placeholder="VNĐ" />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Giá đến</label>
+                    <input type="number" name="giaMax" class="form-control"
+                           value="@Model.GiaMax" placeholder="VNĐ" />
+                </div>
+                <div class="col-md-4 mb-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Kết quả tìm kiếm -->
+<h4 class="mb-3">Kết quả tìm kiếm (@Model.KetQua.Count)</h4>
+
+@if (Model.KetQua != null && Model.KetQua.Any())
+{
+    <div class="row">
+        @foreach (var sach in Model.KetQua)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach">
+                        <img src="~/images/@sach.AnhBia" class="card-img-top" style="height:180px; object-fit:cover;">
+                    </a>
+                    <div class="card-body">
+                        <h6 class="card-title">@sach.TenSach</h6>
+                        <p class="text-danger fw-bold">@String.Format("{0:N0}", sach.GiaBan) VNĐ</p>
+                        <a asp-controller="SachOnline" asp-action="BookDetail" asp-route-id="@sach.MaSach"
+                           class="btn btn-sm btn-outline-primary w-100">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center">
+        <i class="bi bi-info-circle"></i> Không tìm thấy sách nào phù hợp.
+    </div>
+}

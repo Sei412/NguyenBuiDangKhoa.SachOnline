@@ -1,0 +1,156 @@
+﻿@model NguyenBuiDangKhoa.SachOnline.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="stats-card" style="border-left-color: #3498db;">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted">Tổng sách</h6>
+                    <h2 class="mb-0">@Model.TongSach</h2>
+                </div>
+                <div class="fs-1 text-primary">
+                    <i class="bi bi-book"></i>
+                </div>
+            </div>
+            <small class="text-muted">+@Model.SachMoiThang sách mới tháng này</small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card" style="border-left-color: #2ecc71;">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted">Tổng đơn hàng</h6>
+                    <h2 class="mb-0">@Model.TongDonHang</h2>
+                </div>
+                <div class="fs-1 text-success">
+                    <i class="bi bi-cart"></i>
+                </div>
+            </div>
+            <small class="text-muted">Đã giao: @Model.DaGiao</small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card" style="border-left-color: #e74c3c;">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted">Doanh thu</h6>
+                    <h2 class="mb-0">@String.Format("{0:N0}", Model.TongDoanhThu) đ</h2>
+                </div>
+                <div class="fs-1 text-danger">
+                    <i class="bi bi-currency-dollar"></i>
+                </div>
+            </div>
+            <small class="text-muted">Tháng này: @String.Format("{0:N0}", Model.DoanhThuThangNay) đ</small>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="stats-card" style="border-left-color: #f39c12;">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h6 class="text-muted">Khách hàng</h6>
+                    <h2 class="mb-0">@Model.TongKhachHang</h2>
+                </div>
+                <div class="fs-1 text-warning">
+                    <i class="bi bi-people"></i>
+                </div>
+            </div>
+            <small class="text-muted">Thành viên mới: @Model.KhachMoiThang</small>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="admin-card">
+            <div class="card-header">
+                <i class="bi bi-graph-up"></i> Doanh thu 7 ngày qua
+            </div>
+            <div class="card-body">
+                <canvas id="revenueChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="admin-card">
+            <div class="card-header">
+                <i class="bi bi-trophy"></i> Top 5 sách bán chạy
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    @foreach (var sach in Model.TopSachBanChay)
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            @sach.TenSach
+                            <span class="badge bg-primary rounded-pill">@sach.SoLuongBan cuốn</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="admin-card">
+            <div class="card-header">
+                <i class="bi bi-pie-chart"></i> Tỷ lệ đơn hàng theo trạng thái
+            </div>
+            <div class="card-body">
+                <canvas id="orderStatusChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="admin-card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart"></i> Top sách bán chạy (Biểu đồ)
+            </div>
+            <div class="card-body">
+                <canvas id="topBookBarChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('revenueChart'), {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.NgayTrongTuan)),
+            datasets: [{
+                label: 'Doanh thu (VNĐ)',
+                data: @Html.Raw(Json.Serialize(Model.DoanhThuTheoNgay)),
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52,152,219,0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('orderStatusChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Chưa xử lý', 'Đã xử lý', 'Đã giao'],
+            datasets: [{ data: [@Model.DonHangChuaXuLy, @Model.DonHangDaXuLy, @Model.DonHangDaGiao], backgroundColor: ['#f39c12', '#3498db', '#2ecc71'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('topBookBarChart'), {
+        type: 'bar',
+        data: {
+            labels: [@Html.Raw(string.Join(",", Model.TopSachBanChay.Select(s => $"'{s.TenSach}'")))],
+            datasets: [{ label: 'Số lượng bán', data: [@string.Join(",", Model.TopSachBanChay.Select(s => s.SoLuongBan))], backgroundColor: '#3498db' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    });
+</script>

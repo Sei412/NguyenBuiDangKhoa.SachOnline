@@ -1,0 +1,59 @@
+﻿@model NguyenBuiDangKhoa.SachOnline.Models.Sach
+
+@{
+    ViewData["Title"] = "Quản lý sách";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-center text-primary mb-4">THÊM SÁCH MỚI</h2>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <form asp-action="ThemSach" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Tên sách</label>
+                <input asp-for="TenSach" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Tác giả</label>
+                <input asp-for="TacGia" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Chủ đề</label>
+                <select asp-for="MaChuDe" class="form-control" asp-items="@(new SelectList(ViewBag.ChuDe, "MaChuDe", "TenChuDe"))">
+                    <option value="">-- Chọn chủ đề --</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Nhà xuất bản</label>
+                <select asp-for="MaNXB" class="form-control" asp-items="@(new SelectList(ViewBag.NXB, "MaNXB", "TenNXB"))">
+                    <option value="">-- Chọn NXB --</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Giá bán</label>
+                <input asp-for="GiaBan" class="form-control" type="number" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Số lượng bán</label>
+                <input asp-for="SoLuongBan" class="form-control" type="number" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Ảnh bìa</label>
+                <input type="file" name="AnhBiaFile" class="form-control" accept="image/*" />
+            </div>
+            <div class="mb-3 text-center">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save"></i> Lưu
+                </button>
+                <a asp-action="QuanLySach" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
